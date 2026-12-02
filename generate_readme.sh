@@ -621,7 +621,11 @@ Run the same container command again with the same host-directory mount:
 ```shell
 docker run --rm -it \
   -v "$HOME/mywork:/work" -w /work \
-  ghcr.io/gemc/g4install:@GEANT4_VERSION@-@IMAGE_SUFFIX@ bash -li
+  -p 6080:6080 -p 5900:5900 \
+  -e X11VNC_PASSWORD=change-me \
+  -e VNC_BIND=0.0.0.0 \
+  -e GEOMETRY=1920x1200 \
+  ghcr.io/gemc/g4install:@GEANT4_VERSION@-@IMAGE_SUFFIX@
 ```
 
 Your files reappear under `/work`. For visualization, use the noVNC command from the Docker installation
