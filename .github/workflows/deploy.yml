@@ -199,9 +199,18 @@ jobs:
             echo "docker pull --platform=linux/amd64 ${IMAGE_TAG}"
             echo '```'
             echo ""
+            echo "### Keep your work"
+            echo 'The `-v "$HOME/mywork:/work"` option mounts `~/mywork` at `/work` in the container.'
+            echo 'Save files under `/work` to keep them after the container exits, even with `--rm`.'
+            echo '```bash'
+            echo 'mkdir -p "$HOME/mywork"'
+            echo '```'
+            echo ""
             echo "### Run in batch mode"
             echo '```bash'
-            echo "docker run --rm -it --platform=linux/amd64 ${IMAGE_TAG} bash -li"
+            echo "docker run --rm -it --platform=linux/amd64 \\"
+            echo '  -v "$HOME/mywork:/work" -w /work \'
+            echo "  ${IMAGE_TAG} bash -li"
             echo '```'
             echo ""
             echo "### Run in graphical mode with VNC/noVNC"
@@ -209,6 +218,7 @@ jobs:
             echo "_noVNC → http://localhost:6080/vnc.html (password: change-me)_"
             echo '```bash'
             echo "docker run --rm -it --platform=linux/amd64 \\"
+            echo '  -v "$HOME/mywork:/work" -w /work \'
             echo "  \$VPORTS \$VNC_BIND \$VNC_PASS \$GEO_FLAGS ${IMAGE_TAG}"
             echo '```'
           } >> "$SUMMARY_FILE"
@@ -313,16 +323,27 @@ jobs:
             echo "docker pull ${IMAGE}:${TAG}"
             echo '```'
             echo ""
+            echo "### Keep your work"
+            echo 'The `-v "$HOME/mywork:/work"` option mounts `~/mywork` at `/work` in the container.'
+            echo 'Save files under `/work` to keep them after the container exits, even with `--rm`.'
+            echo '```bash'
+            echo 'mkdir -p "$HOME/mywork"'
+            echo '```'
+            echo ""
             echo "### Run in batch mode"
             echo '```bash'
-            echo "docker run --rm -it ${IMAGE}:${TAG} bash -li"
+            echo "docker run --rm -it \\"
+            echo '  -v "$HOME/mywork:/work" -w /work \'
+            echo "  ${IMAGE}:${TAG} bash -li"
             echo '```'
             echo ""
             echo "### Run in graphical mode with VNC/noVNC"
             echo "_VNC → localhost:5900 (password: change-me)_"
             echo "_noVNC → http://localhost:6080/vnc.html (password: change-me)_"
             echo '```bash'
-            echo "docker run --rm -it \$VPORTS \$VNC_BIND \$VNC_PASS \$GEO_FLAGS ${IMAGE}:${TAG}"
+            echo "docker run --rm -it \\"
+            echo '  -v "$HOME/mywork:/work" -w /work \'
+            echo "  \$VPORTS \$VNC_BIND \$VNC_PASS \$GEO_FLAGS ${IMAGE}:${TAG}"
             echo '```'
           } >> "$SUMMARY_FILE"
 
