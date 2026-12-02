@@ -326,7 +326,10 @@ Choose one route, complete its numbered instructions, then continue to
 | Docker | You want a ready-to-use environment with Geant4 and ROOT. | Docker and space for the image |
 | Binary installation | You want local Geant4 without rebuilding it. | Matching OS/CPU and runtime libraries |
 
-## Option 1: Build from scratch
+<a id="option-1-build-from-scratch"></a>
+
+<details>
+<summary><strong>Option 1: Build from scratch</strong></summary>
 
 ### Step 1. Source-build prerequisites
 
@@ -395,7 +398,12 @@ install_geant4 'git@github.com:hello/geant4.git' hello-custom \
 module load geant4/hello-custom
 ```
 
-## Option 2: Docker
+</details>
+
+<a id="option-2-docker"></a>
+
+<details>
+<summary><strong>Option 2: Docker</strong></summary>
 
 Images include Geant4 and ROOT and are published in the [GitHub Container Registry][registry]. All listed tags
 support batch operation. AlmaLinux 10 is headless; the other images also provide VNC/noVNC visualization.
@@ -473,7 +481,12 @@ EOF
         cat <<'EOF' | render_template "$latest_geant4_version" "$first_suffix"
 
 
-## Option 3: Binary installation
+</details>
+
+<a id="option-3-binary-installation"></a>
+
+<details>
+<summary><strong>Option 3: Binary installation</strong></summary>
 
 CI publishes relocatable tarballs to the rolling [development release][dev-release]. Choose the archive matching
 your OS and CPU architecture.
@@ -533,6 +546,8 @@ geant4-config --version
 ```
 
 Dataset installation downloads several gigabytes; set `GEANT4_DATA_BASE_URL` only when using an approved mirror.
+
+</details>
 
 ## Open a new terminal
 
