@@ -549,11 +549,16 @@ Dataset installation downloads several gigabytes; set `GEANT4_DATA_BASE_URL` onl
 
 </details>
 
+<br/>
+
 ## Open a new terminal
 
 According to the installation, follow these instructions to open a new terminal with the Geant4 environment.
 
-### Source installation
+<a id="source-installation"></a>
+
+<details>
+<summary><strong>Source installation</strong></summary>
 
 On macOS with Z shell (change it for bash), initialize Homebrew's module package first if needed. I suggest you add these
 to your .<shell>rc file.
@@ -574,7 +579,12 @@ geant4-config --version
 Add the appropriate initialization and `module use` commands to your shell configuration, in that order,
 to make them available in future terminals.
 
-### Binary installation
+</details>
+
+<a id="binary-installation"></a>
+
+<details>
+<summary><strong>Binary installation</strong></summary>
 
 Source the environment from the directory where you extracted the archive:
 
@@ -585,7 +595,12 @@ geant4-config --version
 
 The downloaded datasets remain installed; you do not need to download them again for each terminal.
 
-### Docker
+</details>
+
+<a id="docker"></a>
+
+<details>
+<summary><strong>Docker</strong></summary>
 
 Run the same container command again with the same host-directory mount:
 
@@ -602,7 +617,9 @@ docker run --rm -it \
 Your files reappear under `/work`. For visualization, use the noVNC command from the Docker installation
 section with the same mount instead.
 
+<br/>
 
+</details>
 
 # Compile and run a Geant4 example
 
@@ -651,11 +668,12 @@ both versions are installed. Use explicit old and new module names when switchin
 
 ```shell
 module load geant4/11.3.2
-# Build or test against Geant4 11.3.2.
 
-module switch geant4/11.3.2 geant4/@GEANT4_VERSION@
-# Build or test against Geant4 @GEANT4_VERSION@.
+module switch geant4/@GEANT4_VERSION@
+
+module switch geant4/hello-dev
 ```
+
 
 # Troubleshooting
 
