@@ -12,15 +12,14 @@ side-by-side Geant4 installations, relocatable binary tarballs, and multi-archit
 ## Table of contents
 
 - [Highlights](#highlights)
-- [Step 1: Installation](#step-1-installation)
+- [Installation](#installation)
   - [Option 1: Build from scratch](#option-1-build-from-scratch)
   - [Option 2: Docker](#option-2-docker)
   - [Option 3: Binary installation](#option-3-binary-installation)
-- [Step 2: Compile and run a Geant4 example](#step-2-compile-and-run-a-geant4-example)
-- [Returning in a new terminal](#returning-in-a-new-terminal)
+- [Open a new terminal](#open-a-new-terminal)
+- [Compile and run a Geant4 example](#compile-and-run-a-geant4-example)
 - [Switching Geant4 versions](#switching-geant4-versions)
 - [Troubleshooting](#troubleshooting)
-- [Maintaining this README](#maintaining-this-readme)
 
 ## Highlights
 
@@ -30,10 +29,10 @@ side-by-side Geant4 installations, relocatable binary tarballs, and multi-archit
 - Pull CI-built Linux images for `amd64` and `arm64`.
 - Download relocatable Linux and Apple Silicon tarballs from the rolling development release.
 
-## Step 1: Installation
+# Installation
 
 Choose one route, complete its numbered instructions, then continue to
-[Step 2](#step-2-compile-and-run-a-geant4-example).
+[compiling and running an example](#compile-and-run-a-geant4-example).
 
 | Route | Choose it when | Requirements |
 | --- | --- | --- |
@@ -41,9 +40,9 @@ Choose one route, complete its numbered instructions, then continue to
 | Docker | You want a ready-to-use environment with Geant4 and ROOT. | Docker and space for the image |
 | Binary installation | You want local Geant4 without rebuilding it. | Matching OS/CPU and runtime libraries |
 
-### Option 1: Build from scratch
+## Option 1: Build from scratch
 
-#### 1. Source-build prerequisites
+### Step 1. Source-build prerequisites
 
 Building locally requires a C++ compiler, CMake, Git, Z shell, Environment Modules, Qt 6, X11/OpenGL headers,
 expat, and zlib. The commands below match the libraries enabled by `install_geant4`.
@@ -135,7 +134,7 @@ source "$MODULESHOME/init/zsh"
 
 Start a new login shell after installing the prerequisites so that the `module` command is initialized.
 
-#### 2. Clone and register the modulefiles
+### Step 2. Clone and register the modulefiles
 
 The commands below install the repository in `$HOME/g4install`. Choose another absolute path if preferred.
 
@@ -147,7 +146,7 @@ module avail geant4
 
 Add the `module use` line to `.bashrc` or `.zshrc` to make the modulefiles available in future shells.
 
-#### 3. Install Geant4 11.4.3
+### Step 3. Install Geant4 11.4.3
 
 ```shell
 module load sim_system
@@ -157,7 +156,7 @@ install_geant4 11.4.3
 The installer builds CLHEP and Xerces-C when needed, downloads the Geant4 datasets, and installs everything
 under `$HOME/g4install/<platform>/`. The build can take a while and requires several gigabytes of disk space.
 
-#### 4. Load and verify the installation
+### Step 4. Load and verify the installation
 
 ```shell
 module load geant4/11.4.3
@@ -165,7 +164,7 @@ geant4-config --version
 command -v geant4-config
 ```
 
-#### Optional: Install from a custom Geant4 repository
+### Optional: Install from a custom Geant4 repository
 
 Install Geant4 from a custom repository using its Git URL and a unique install name.
 This also creates a module with the same name.
@@ -188,19 +187,19 @@ install_geant4 'git@github.com:hello/geant4.git' hello-custom \
 module load geant4/hello-custom
 ```
 
-### Option 2: Docker
+## Option 2: Docker
 
 Images include Geant4 and ROOT and are published in the [GitHub Container Registry][registry]. All listed tags
 support batch operation. AlmaLinux 10 is headless; the other images also provide VNC/noVNC visualization.
 
-#### 1. Docker prerequisites
+### Step 1. Docker prerequisites
 
 Install [Docker Desktop](https://docs.docker.com/desktop/).
 
 The supported images supply Geant4, its dependencies, and the build tools needed to compile and run
 Geant4 examples and applications. Start Docker before running the commands below on the host.
 
-#### 2. Work directory
+### Step 2. Work directory
 
 The `-v "$HOME/mywork:/work"` option mounts your host directory `~/mywork` at `/work` inside the container.
 Save your source code, builds, and output under `/work` so they remain in `~/mywork` after the container
@@ -212,7 +211,7 @@ Create the work directory:
 mkdir -p "$HOME/mywork"
 ```
 
-#### 3. Start a container
+### Step 3. Start a container
 
 Run an interactive login shell:
 
@@ -237,7 +236,7 @@ docker run --rm -it \
 > [!NOTE]
 > Change the VNC password before exposing either port beyond your local machine.
 
-#### Supported images
+### Supported images
 
 ##### Geant4 11.4.3
 
@@ -264,12 +263,14 @@ docker run --rm -it --platform=linux/amd64 \
   ghcr.io/gemc/g4install:11.4.3-ubuntu-26.04-debug bash -li
 ```
 
-### Option 3: Binary installation
+
+
+## Option 3: Binary installation
 
 CI publishes relocatable tarballs to the rolling [development release][dev-release]. Choose the archive matching
 your OS and CPU architecture.
 
-#### 1. Binary-installation prerequisites
+### Step 1. Binary-installation prerequisites
 
 Install the shared-library dependencies below before using a tarball. These lists are generated from
 `ci/binary_packages.py`, the runtime-package source of truth used by CI. Run the command for your operating
@@ -446,7 +447,7 @@ brew install cmake
 
 </details>
 
-#### 2. Download the archive
+### Step 2. Download the archive
 
 Open the assets in the [development release][dev-release] and select the archive for your platform.
 Linux filenames include the distribution and release; use the matching OS from the supported-images table.
@@ -469,7 +470,7 @@ archive="geant4-11.4.3-ubuntu-24.04-amd64.tar.gz"
 curl -fL -o "$archive" "https://github.com/gemc/g4install/releases/download/dev/$archive"
 ```
 
-#### 3. Extract and activate the installation
+### Step 3. Extract and activate the installation
 
 Extract the archive into an empty directory, install the Geant4 datasets, and source the generated environment
 file:
@@ -486,54 +487,9 @@ geant4-config --version
 
 Dataset installation downloads several gigabytes; set `GEANT4_DATA_BASE_URL` only when using an approved mirror.
 
-## Step 2: Compile and run a Geant4 example
+## Open a new terminal
 
-Use the environment activated in Step 1: keep the Geant4 module loaded for a source build, work inside the
-Docker container, or keep `geant4.env` sourced for a binary installation. Binary users also need the build
-tools and development headers listed in their installation prerequisites.
-
-Use a writable work directory, such as `~/mywork` for a local installation or `/work` inside Docker.
-Check the active installation before compiling:
-
-```shell
-geant4-config --version
-```
-
-### 1. Compile B5
-
-Compile the bundled B5 example in a separate build directory:
-
-```shell
-cmake -S "$G4INSTALL/share/Geant4/examples/basic/B5" -B build_B5 \
-  -DCMAKE_PREFIX_PATH="$G4INSTALL;$CLHEP_BASE_DIR;$XERCESCROOT"
-cmake --build build_B5 --parallel 4
-```
-
-### 2. Run in batch mode
-
-Run from the build directory so B5 can find the macros copied there by CMake:
-
-```shell
-cd build_B5
-./exampleB5 run1.mac
-```
-
-The macro runs four short simulations with three events each, then returns to the shell. Successful output
-includes event summaries and writes ROOT analysis files in the build directory.
-
-### 3. Run interactively with visualization
-
-From the same build directory, start B5 without a macro argument:
-
-```shell
-./exampleB5
-```
-
-This opens the visualization interface. Enter `/run/beamOn 3` in its command prompt to simulate three events.
-A source or binary installation needs a graphical session; on macOS, start XQuartz for X11 viewers.
-With Docker, use a terminal inside the noVNC desktop started in Step 1. AlmaLinux 10 supports batch mode only.
-
-## Returning in a new terminal
+According to the installation, follow these instructions to open a new terminal with the Geant4 environment.
 
 ### Source installation
 
@@ -574,13 +530,59 @@ Run the same container command again with the same host-directory mount:
 ```shell
 docker run --rm -it \
   -v "$HOME/mywork:/work" -w /work \
-  ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04 bash -li
+  -p 6080:6080 -p 5900:5900 \
+  -e X11VNC_PASSWORD=change-me \
+  -e VNC_BIND=0.0.0.0 \
+  -e GEOMETRY=1920x1200 \
+  ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04
 ```
 
 Your files reappear under `/work`. For visualization, use the noVNC command from the Docker installation
 section with the same mount instead.
 
-## Switching Geant4 versions
+
+
+# Compile and run a Geant4 example
+
+Open a new terminal according to your installation.
+
+### Step 1. Compile B5
+
+Compile the bundled B5 example in a separate build directory:
+
+```shell
+cmake -S "$G4INSTALL/share/Geant4/examples/basic/B5" -B build_B5 \
+  -DCMAKE_PREFIX_PATH="$G4INSTALL;$CLHEP_BASE_DIR;$XERCESCROOT"
+cmake --build build_B5 --parallel 4
+```
+
+### Step 2. Run in batch mode
+
+Run from the build directory so B5 can find the macros copied there by CMake:
+
+```shell
+cd build_B5
+./exampleB5 run1.mac
+```
+
+The macro runs four short simulations with three events each, then returns to the shell. Successful output
+includes event summaries and writes ROOT analysis files in the build directory.
+
+### Step 3. Run interactively with visualization
+
+From the same build directory, start B5 without a macro argument:
+
+```shell
+./exampleB5
+```
+
+This opens the visualization interface. Enter `/run/beamOn 3` in its command prompt to simulate three events.
+A source or binary installation needs a graphical session; on macOS, start XQuartz for X11 viewers.
+With Docker, use a terminal inside the noVNC desktop started in Step 1. AlmaLinux 10 supports batch mode only.
+
+
+
+# Switching Geant4 versions
 
 For source installations, installed versions coexist in separate directories. The example below assumes
 both versions are installed. Use explicit old and new module names when switching:
@@ -593,7 +595,7 @@ module switch geant4/11.3.2 geant4/11.4.3
 # Build or test against Geant4 11.4.3.
 ```
 
-## Troubleshooting
+# Troubleshooting
 
 ### `module: command not found`
 
@@ -621,13 +623,6 @@ module list
 geant4-config --version
 ```
 
-## Maintaining this README
-
-Edit `generate_readme.sh`, which generates this README, then regenerate it from the repository root:
-
-```shell
-bash generate_readme.sh
-```
 
 Supported Geant4 versions are defined in `ci/env.sh` by `supported_g4_versions`; put the default version first.
 The generator uses that version in the installation examples and renders image tables for every supported
