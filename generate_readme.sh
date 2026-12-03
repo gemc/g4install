@@ -295,6 +295,8 @@ generate_readme() {
 `g4install` builds and manages [Geant4][geant4] with versioned [Environment Modules][modules]. It supports
 side-by-side Geant4 installations, relocatable binary tarballs, and multi-architecture container images.
 
+<br/>
+
 ## Table of contents
 
 - [Highlights](#highlights)
@@ -307,6 +309,8 @@ side-by-side Geant4 installations, relocatable binary tarballs, and multi-archit
 - [Switching Geant4 versions](#switching-geant4-versions)
 - [Troubleshooting](#troubleshooting)
 
+<br/>
+
 ## Highlights
 
 - Install and switch between Geant4 versions.
@@ -314,6 +318,8 @@ side-by-side Geant4 installations, relocatable binary tarballs, and multi-archit
 - Use the same module layout on Linux and macOS.
 - Pull CI-built Linux images for `amd64` and `arm64`.
 - Download relocatable Linux and Apple Silicon tarballs from the rolling development release.
+
+<br/>
 
 # Installation
 
@@ -551,7 +557,7 @@ Dataset installation downloads several gigabytes; set `GEANT4_DATA_BASE_URL` onl
 
 <br/>
 
-## Open a new terminal
+# Open a new terminal
 
 According to the installation, follow these instructions to open a new terminal with the Geant4 environment.
 
@@ -621,6 +627,8 @@ section with the same mount instead.
 
 </details>
 
+<br/>
+
 # Compile and run a Geant4 example
 
 Open a new terminal according to your installation.
@@ -659,7 +667,7 @@ This opens the visualization interface. Enter `/run/beamOn 3` in its command pro
 A source or binary installation needs a graphical session; on macOS, start XQuartz for X11 viewers.
 With Docker, use a terminal inside the noVNC desktop started in Step 1. AlmaLinux 10 supports batch mode only.
 
-
+<br/>
 
 # Switching Geant4 versions
 
@@ -674,6 +682,7 @@ module switch geant4/@GEANT4_VERSION@
 module switch geant4/hello-dev
 ```
 
+<br/>
 
 # Troubleshooting
 
