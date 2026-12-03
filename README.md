@@ -600,7 +600,6 @@ cd B5
 cmake "$G4INSTALL/share/Geant4/examples/basic/B5" -B build
 cd build
 make -j 4
-make install
 ```
 
 ### Step 2. Run in batch mode
