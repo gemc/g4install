@@ -595,9 +595,12 @@ Open a new terminal according to your installation.
 Compile the bundled B5 example in a separate build directory:
 
 ```shell
-cmake -S "$G4INSTALL/share/Geant4/examples/basic/B5" -B build_B5 \
-  -DCMAKE_PREFIX_PATH="$G4INSTALL;$CLHEP_BASE_DIR;$XERCESCROOT"
-cmake --build build_B5 --parallel 4
+mkdir -p B5/build
+cd B5
+cmake "$G4INSTALL/share/Geant4/examples/basic/B5" -B build
+cd build
+make -j 4
+make install
 ```
 
 ### Step 2. Run in batch mode
@@ -605,7 +608,6 @@ cmake --build build_B5 --parallel 4
 Run from the build directory so B5 can find the macros copied there by CMake:
 
 ```shell
-cd build_B5
 ./exampleB5 run1.mac
 ```
 
