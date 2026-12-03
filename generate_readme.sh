@@ -443,7 +443,7 @@ docker run --rm -it \
   ghcr.io/gemc/g4install:@GEANT4_VERSION@-@IMAGE_SUFFIX@ bash -li
 ```
 
-Use this command then open <http://localhost:6080> in a browser:
+Use this command
 
 ```shell
 docker run --rm -it \
@@ -454,6 +454,8 @@ docker run --rm -it \
   -e GEOMETRY=1920x1200 \
   ghcr.io/gemc/g4install:@GEANT4_VERSION@-@IMAGE_SUFFIX@
 ```
+
+then open <http://localhost:6080> in a browser:
 
 > [!NOTE]
 > Change the VNC password before exposing either port beyond your local machine.
@@ -608,7 +610,7 @@ The downloaded datasets remain installed; you do not need to download them again
 <details>
 <summary><strong>Docker</strong></summary>
 
-Use this command then open <http://localhost:6080> in a browser:
+Use this command
 
 ```shell
 docker run --rm -it \
@@ -620,6 +622,7 @@ docker run --rm -it \
   ghcr.io/gemc/g4install:@GEANT4_VERSION@-@IMAGE_SUFFIX@
 ```
 
+then open <http://localhost:6080> in a browser:
 
 Your files reappear under `/work`. For visualization, use the noVNC command from the Docker installation
 section with the same mount instead.
