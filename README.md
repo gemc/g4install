@@ -235,7 +235,7 @@ docker run --rm -it \
   ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04 bash -li
 ```
 
-Start the default noVNC desktop, then open <http://localhost:6080>:
+Use this command then open <http://localhost:6080> in a browser:
 
 ```shell
 docker run --rm -it \
@@ -561,7 +561,7 @@ The downloaded datasets remain installed; you do not need to download them again
 <details>
 <summary><strong>Docker</strong></summary>
 
-Run the same container command again with the same host-directory mount:
+Use this command then open <http://localhost:6080> in a browser:
 
 ```shell
 docker run --rm -it \
@@ -572,6 +572,7 @@ docker run --rm -it \
   -e GEOMETRY=1920x1200 \
   ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04
 ```
+
 
 Your files reappear under `/work`. For visualization, use the noVNC command from the Docker installation
 section with the same mount instead.
