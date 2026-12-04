@@ -193,7 +193,7 @@ def main():
 		help="Version of noVNC to install (default: %(default)s)"
 	)
 	parser.add_argument(
-		"--geant4-version", default="11.4.0",
+		"--geant4-version", default="11.5.0",
 		help="Version of Geant4 to install (default: %(default)s)"
 	)
 	parser.add_argument(

@@ -155,11 +155,11 @@ module avail geant4
 
 Add the `module use` line to `.bashrc` or `.zshrc` to make the modulefiles available in future shells.
 
-### Step 3. Install Geant4 11.4.3
+### Step 3. Install Geant4 11.5.0
 
 ```shell
 module load sim_system
-install_geant4 11.4.3
+install_geant4 11.5.0
 ```
 
 The installer builds CLHEP and Xerces-C when needed, downloads the Geant4 datasets, and installs everything
@@ -168,7 +168,7 @@ under `$HOME/g4install/<platform>/`. The build can take a while and requires sev
 ### Step 4. Load and verify the installation
 
 ```shell
-module load geant4/11.4.3
+module load geant4/11.5.0
 geant4-config --version
 command -v geant4-config
 ```
@@ -232,7 +232,7 @@ Run an interactive login shell:
 ```shell
 docker run --rm -it \
   -v "$HOME/mywork:/work" -w /work \
-  ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04 bash -li
+  ghcr.io/gemc/g4install:11.5.0-ubuntu-24.04 bash -li
 ```
 
 Use this command
@@ -244,7 +244,7 @@ docker run --rm -it \
   -e X11VNC_PASSWORD=change-me \
   -e VNC_BIND=0.0.0.0 \
   -e GEOMETRY=1920x1200 \
-  ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04
+  ghcr.io/gemc/g4install:11.5.0-ubuntu-24.04
 ```
 
 then open <http://localhost:6080> in a browser:
@@ -254,21 +254,21 @@ then open <http://localhost:6080> in a browser:
 
 ### Supported images
 
-##### Geant4 11.4.3
+##### Geant4 11.5.0
 
 | Base image | Registry tag | Modes | `amd64` | `arm64` |
 | --- | --- | --- | :---: | :---: |
-| Ubuntu 24.04 | `ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04` | batch + noVNC | yes | yes |
-| Ubuntu 26.04 | `ghcr.io/gemc/g4install:11.4.3-ubuntu-26.04` | batch + noVNC | yes | yes |
-| Fedora 44 | `ghcr.io/gemc/g4install:11.4.3-fedora-44` | batch + noVNC | yes | yes |
-| AlmaLinux 9.4 | `ghcr.io/gemc/g4install:11.4.3-almalinux-9.4` | batch + noVNC | yes | yes |
-| AlmaLinux 10 | `ghcr.io/gemc/g4install:11.4.3-almalinux-10` | batch | yes | yes |
-| Debian 13 | `ghcr.io/gemc/g4install:11.4.3-debian-13` | batch + noVNC | yes | yes |
-| Arch Linux latest | `ghcr.io/gemc/g4install:11.4.3-archlinux-latest` | batch + noVNC | yes | no |
+| Ubuntu 24.04 | `ghcr.io/gemc/g4install:11.5.0-ubuntu-24.04` | batch + noVNC | yes | yes |
+| Ubuntu 26.04 | `ghcr.io/gemc/g4install:11.5.0-ubuntu-26.04` | batch + noVNC | yes | yes |
+| Fedora 44 | `ghcr.io/gemc/g4install:11.5.0-fedora-44` | batch + noVNC | yes | yes |
+| AlmaLinux 9.4 | `ghcr.io/gemc/g4install:11.5.0-almalinux-9.4` | batch + noVNC | yes | yes |
+| AlmaLinux 10 | `ghcr.io/gemc/g4install:11.5.0-almalinux-10` | batch | yes | yes |
+| Debian 13 | `ghcr.io/gemc/g4install:11.5.0-debian-13` | batch + noVNC | yes | yes |
+| Arch Linux latest | `ghcr.io/gemc/g4install:11.5.0-archlinux-latest` | batch + noVNC | yes | no |
 
 ##### Special debug image
 
-`ghcr.io/gemc/g4install:11.4.3-ubuntu-26.04-debug` is a special image for debugging and profiling.
+`ghcr.io/gemc/g4install:11.5.0-ubuntu-26.04-debug` is a special image for debugging and profiling.
 Geant4 and CLHEP are built with debug symbols using `RelWithDebInfo`, which keeps optimization enabled.
 It supports batch and VNC/noVNC operation, is available for `amd64` only, and has no binary tarball.
 On `arm64` hosts, use `--platform=linux/amd64` with emulation:
@@ -276,7 +276,7 @@ On `arm64` hosts, use `--platform=linux/amd64` with emulation:
 ```shell
 docker run --rm -it --platform=linux/amd64 \
   -v "$HOME/mywork:/work" -w /work \
-  ghcr.io/gemc/g4install:11.4.3-ubuntu-26.04-debug bash -li
+  ghcr.io/gemc/g4install:11.5.0-ubuntu-26.04-debug bash -li
 ```
 
 
@@ -487,7 +487,7 @@ For example, download the Ubuntu 24.04 archive for `amd64` below. On another pla
 the exact filename from the release assets before running `curl`.
 
 ```shell
-archive="geant4-11.4.3-ubuntu-24.04-amd64.tar.gz"
+archive="geant4-11.5.0-ubuntu-24.04-amd64.tar.gz"
 curl -fL -o "$archive" "https://github.com/gemc/g4install/releases/download/dev/$archive"
 ```
 
@@ -497,10 +497,10 @@ Extract the archive into an empty directory, install the Geant4 datasets, and so
 file:
 
 ```shell
-mkdir -p "$HOME/geant4-11.4.3"
+mkdir -p "$HOME/geant4-11.5.0"
 tar -xzf "$archive" \
-  -C "$HOME/geant4-11.4.3" --strip-components=1
-cd "$HOME/geant4-11.4.3"
+  -C "$HOME/geant4-11.5.0" --strip-components=1
+cd "$HOME/geant4-11.5.0"
 ./install_geant4_data.sh
 source ./geant4.env
 geant4-config --version
@@ -533,7 +533,7 @@ After Environment Modules is initialized, register the modulefiles and load Gean
 
 ```shell
 module use "$HOME/g4install/modules"
-module load geant4/11.4.3
+module load geant4/11.5.0
 geant4-config --version
 ```
 
@@ -550,7 +550,7 @@ to make them available in future terminals.
 Source the environment from the directory where you extracted the archive:
 
 ```shell
-source "$HOME/geant4-11.4.3/geant4.env"
+source "$HOME/geant4-11.5.0/geant4.env"
 geant4-config --version
 ```
 
@@ -572,7 +572,7 @@ docker run --rm -it \
   -e X11VNC_PASSWORD=change-me \
   -e VNC_BIND=0.0.0.0 \
   -e GEOMETRY=1920x1200 \
-  ghcr.io/gemc/g4install:11.4.3-ubuntu-24.04
+  ghcr.io/gemc/g4install:11.5.0-ubuntu-24.04
 ```
 
 then open <http://localhost:6080> in a browser:
@@ -635,7 +635,7 @@ both versions are installed. Use explicit old and new module names when switchin
 ```shell
 module load geant4/11.3.2
 
-module switch geant4/11.4.3
+module switch geant4/11.5.0
 
 module switch geant4/hello-dev
 ```
@@ -665,7 +665,7 @@ Reset the module environment and load the desired version:
 ```shell
 module purge
 module use "$HOME/g4install/modules"
-module load geant4/11.4.3
+module load geant4/11.5.0
 module list
 geant4-config --version
 ```

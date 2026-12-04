@@ -4,7 +4,13 @@
 lc() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
 # Single source of truth for supported Geant4 versions (space-separated)
-supported_g4_versions="11.4.3"
+#
+# https://geant4.web.cern.ch
+# https://root.cern
+# https://novnc.com/info.html
+#
+
+supported_g4_versions="11.5.0"
 root_version="v6-40-04"
 meson_version="1.12.1"
 novnc_version="v1.7.0"
