@@ -1,0 +1,71 @@
+name: Windows Geant4 SDK and B1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.discover.outputs.tags }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: discover
+        run: |
+          source ci/env.sh
+          echo "tags=$(get_geant4_tags | jq -Rc 'split(" ")')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: versions
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.versions.outputs.tags) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: Geant4/geant4
+          ref: v${{ matrix.tag }}
+          path: g4
+          persist-credentials: false
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_msvc2022_64
+      - name: Install Xerces-C for GDML
+        run: vcpkg install xerces-c:x64-windows "--x-install-root=$PWD/deps"
+      - name: Build Geant4 and deploy B1
+        run: python ci/windows_geant4.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geant4-${{ matrix.tag }}-windows-x64
+          path: package/
+          if-no-files-found: error
+
+  smoke:
+    needs: [versions, build]
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        tag: ${{ fromJSON(needs.versions.outputs.tags) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: geant4-${{ matrix.tag }}-windows-x64
+          path: Geant4 SDK
+      - name: Run five events without the build environment
+        working-directory: Geant4 SDK
+        run: |
+          $log = .\B1.bat smoke.mac | Tee-Object -FilePath B1.log
+          if ($LASTEXITCODE -ne 0 -or !($log -match 'The run is 5\b')) {
+            Get-Content B1.log
+            throw 'B1 did not complete five events'
+          }
